@@ -1,0 +1,23 @@
+body { font-family: sans-serif; background: #f0f2f5; margin: 0; padding: 15px; }
+.screen { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; margin: auto; min-height: 90vh; }
+.nav-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+.menu-btn { height: 70px; border: none; border-radius: 10px; color: white; font-weight: bold; font-size: 12px; cursor: pointer; }
+
+.btn-membros { background: #007bff; }
+.btn-celulas { background: #e83e8c; }
+.btn-agenda { background: #17a2b8; }
+.btn-financeiro { background: #dc3545; }
+.btn-oracao { background: #6f42c1; }
+.btn-relatorio { background: #fd7e14; }
+.btn-config { background: #343a40; }
+
+input, select, textarea { width: 100%; padding: 12px; margin: 5px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+.btn-action { width: 100%; padding: 15px; font-weight: bold; border: none; border-radius: 8px; background: #28a745; color: white; margin-top: 10px; cursor: pointer; }
+
+.lista-dados { list-style: none; padding: 0; margin-top: 10px; }
+.lista-dados li { background: #f8f9fa; padding: 10px; margin-top: 5px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #eee; }
+.card-saldo { background: #e9ecef; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 15px; }
+.title-tab { border-left: 5px solid #6f42c1; padding-left: 10px; color: #333; }
+.btn-excluir { background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+.cadastro-box { border: 1px solid #eee; padding: 10px; border-radius: 10px; background: #fff; margin-bottom: 10px; }
+.atendido-sim { background: #d4edda !important; opacity: 0.8; }

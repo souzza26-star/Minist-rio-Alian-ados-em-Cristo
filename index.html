@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Igreja Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="screen">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <label for="logo-upload" style="cursor: pointer;">
+                <img id="app-logo" src="https://cdn-icons-png.flaticon.com/512/3661/3661334.png" 
+                     style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #6f42c1;">
+                <input type="file" id="logo-upload" accept="image/*" style="display: none;" onchange="uploadLogo(event)">
+            </label>
+            <h2 id="church-name" onclick="editChurchName()" style="margin-top: 15px; color: #333;">Nome da Igreja</h2>
+        </div>
+        <input type="password" id="login-pass" placeholder="Senha Geral">
+        <button onclick="checkLogin()" class="btn-action">Entrar no Painel</button>
+    </div>
+
+    <div id="main-app" class="screen" style="display:none;">
+        <header>
+            <div id="verse-container" style="background: #f8f0ff; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #6f42c1;">
+                <p id="verse-text" style="color:#6f42c1; font-style:italic; font-weight: bold; margin:0;"></p>
+                <small id="verse-ref" style="color: #888;"></small>
+            </div>
+
+            <nav class="nav-container">
+                <button class="menu-btn btn-membros" onclick="showTab('membros')">👥 MEMBROS</button>
+                <button class="menu-btn btn-celulas" onclick="showTab('celulas')">🏠 CÉLULAS</button>
+                <button class="menu-btn btn-agenda" onclick="showTab('agenda')">📅 AGENDA</button>
+                <button class="menu-btn btn-financeiro" onclick="showTab('financeiro')">💰 FINANCEIRO</button>
+                <button class="menu-btn btn-oracao" onclick="showTab('oracao')">🙏 ORAÇÕES</button>
+                <button class="menu-btn btn-relatorio" onclick="showTab('relatorio')">📊 RELATÓRIOS</button>
+                <button class="menu-btn btn-config" onclick="logout()">🚪 SAIR</button>
+            </nav>
+        </header>
+
+        <hr>
+
+        <section id="tab-membros" class="tab" style="display:none;">
+            <h2 class="title-tab">👥 Membros</h2>
+            <input type="text" id="member-name" placeholder="Nome Completo">
+            <select id="member-category">
+                <option value="Membro">Membro(a)</option>
+                <option value="Obreiro(a)">Obreiro(a)</option>
+                <option value="Líder">Líder</option>
+            </select>
+            <input type="text" id="member-role" placeholder="Cargo/Função">
+            <input type="date" id="member-birth">
+            <button class="btn-action" onclick="addMember()">Cadastrar Membro</button>
+            <br><br>
+            <input type="text" id="search-member" placeholder="🔍 Buscar membro..." onkeyup="searchMember()">
+            <ul id="member-list" class="lista-dados"></ul>
+        </section>
+
+        <section id="tab-celulas" class="tab" style="display:none;">
+            <h2 class="title-tab">🏠 Células</h2>
+            <input type="text" id="cell-name" placeholder="Nome da Célula">
+            <input type="text" id="cell-leader" placeholder="Dirigente">
+            <input type="text" id="cell-address" placeholder="Endereço">
+            <input type="text" id="cell-number" placeholder="Número">
+            <button class="btn-action" style="background:#e83e8c;" onclick="addCell()">Cadastrar Célula</button>
+            <ul id="cell-list" class="lista-dados"></ul>
+        </section>
+
+        <section id="tab-agenda" class="tab" style="display:none;">
+            <h2 class="title-tab">📅 Agenda e Cultos</h2>
+            <div class="cadastro-box">
+                <h4>Cultos Semanais</h4>
+                <input type="text" id="culto-dia" placeholder="Ex: Domingo às 19h">
+                <button class="btn-action" style="background:#17a2b8" onclick="addCulto()">Adicionar Culto</button>
+                <ul id="culto-list" class="lista-dados"></ul>
+            </div>
+            <div class="cadastro-box" style="margin-top:20px;">
+                <h4>Eventos</h4>
+                <select id="event-type">
+                    <option value="Interno">Evento Interno</option>
+                    <option value="Externo">Evento Externo</option>
+                </select>
+                <input type="text" id="event-name" placeholder="Nome do Evento">
+                <input type="date" id="event-date">
+                <button class="btn-action" style="background:#fd7e14" onclick="addEvent()">Salvar Evento</button>
+                <ul id="event-list" class="lista-dados"></ul>
+            </div>
+        </section>
+
+        <section id="tab-financeiro" class="tab" style="display:none;">
+            <div id="fin-auth">
+                <input type="password" id="fin-pass" placeholder="Senha Financeira">
+                <button class="btn-action" style="background:#dc3545" onclick="authFinanceiro()">Desbloquear</button>
+            </div>
+            <div id="fin-content" style="display:none;">
+                <h2 class="title-tab">💰 Entrada Financeira</h2>
+                <div class="card-saldo">
+                    Saldo Anterior: R$ <span id="prev-balance">0.00</span><br>
+                    <strong>Total Atual: R$ <span id="total-finance">0.00</span></strong>
+                </div>
+                <input type="number" id="cash-tithe" placeholder="Dízimos R$">
+                <input type="number" id="cash-offering" placeholder="Ofertas R$">
+                <button class="btn-action" onclick="addCash()">Somar e Registrar</button>
+            </div>
+        </section>
+
+        <section id="tab-oracao" class="tab" style="display:none;">
+            <h2 class="title-tab">🙏 Orações</h2>
+            <input type="text" id="prayer-name" placeholder="Nome">
+            <textarea id="prayer-request" placeholder="Pedido..."></textarea>
+            <button class="btn-action" style="background:#6f42c1;" onclick="addPrayer()">Salvar Pedido</button>
+            <div id="prayer-list"></div>
+        </section>
+
+        <section id="tab-relatorio" class="tab" style="display:none;">
+            <h2 class="title-tab">📊 Relatórios</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn-rel" style="background:#17a2b8; color:white; border:none; padding:15px; border-radius:8px; font-weight:bold;" onclick="gerarRelatorio('mensal')">MENSAL</button>
+                <button class="btn-rel" style="background:#6c757d; color:white; border:none; padding:15px; border-radius:8px; font-weight:bold;" onclick="gerarRelatorio('anual')">ANUAL</button>
+            </div>
+            <textarea id="report-text" rows="12" style="margin-top:10px;" readonly></textarea>
+            <button id="btn-copy" class="btn-action" style="display:none; background:#25D366;" onclick="copiarRelatorio()">COPIAR WHATSAPP</button>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
